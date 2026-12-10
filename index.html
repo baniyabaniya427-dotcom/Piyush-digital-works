@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -16,8 +15,9 @@ nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-inde
 nav a{margin:8px;color:#153d70;text-decoration:none;font-weight:bold;display:inline-block}
 .hero{background:linear-gradient(135deg,#12345d,#1976b9);color:white;text-align:center;padding:45px 18px}
 .hero h2{font-size:29px;color:white}
-button,.btn{border:0;border-radius:7px;background:#1473b9;color:white;padding:12px 19px;cursor:pointer;font-weight:bold;text-decoration:none}
+button,.btn{border:0;border-radius:7px;background:#1473b9;color:white;padding:12px 19px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
 button:disabled{opacity:.6;cursor:not-allowed}
+.whatsapp{background:#168b4b}
 section{max-width:950px;margin:auto;padding:28px 16px}
 h2{text-align:center;color:#153d70}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
@@ -35,6 +35,7 @@ textarea{min-height:90px}
 .small{font-size:13px;color:#64748b}
 footer{background:#102b50;color:white;text-align:center;padding:24px}
 #requestMessage,#loginMessage,#dashboardMessage{font-weight:bold;overflow-wrap:anywhere}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
 </style>
 </head>
 <body>
@@ -90,6 +91,9 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <button id="submitBtn" type="submit">Request Submit करें</button>
 </form>
 <p id="requestMessage" role="status" aria-live="polite"></p>
+<div id="customerWhatsApp" class="hidden">
+<a id="ownerWhatsAppLink" class="btn whatsapp" href="#" target="_blank" rel="noopener">WhatsApp पर Request भेजें</a>
+</div>
 </div>
 </section>
 
@@ -146,6 +150,7 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 const SUPABASE_URL = "https://edeuywsmkurjeqyqjmjc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ecz4h3-NiyfA0IKzLm_9bQ_2j7QkG2I";
 const ADMIN_EMAIL = "baniyabaniya427@gmail.com";
+const OWNER_WHATSAPP = "918696879327";
 
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
@@ -154,11 +159,8 @@ let loadingRequests = false;
 
 function escapeHTML(value) {
   return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;",
-    "<":"&lt;",
-    ">":"&gt;",
-    '"':"&quot;",
-    "'":"&#39;"
+    "&":"&amp;","<":"&lt;",">":"&gt;",
+    '"':"&quot;","'":"&#39;"
   }[c]));
 }
 
@@ -167,12 +169,25 @@ function isAuthorizedAdmin(user) {
     (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
 }
 
+function whatsappURL(number, message) {
+  const cleanNumber = String(number || "").replace(/\D/g, "");
+  return "https://wa.me/" + cleanNumber +
+    "?text=" + encodeURIComponent(message);
+}
+
+function customerWhatsAppNumber(phone) {
+  let number = String(phone || "").replace(/\D/g, "");
+  if (number.length === 10) number = "91" + number;
+  return number;
+}
+
 // CUSTOMER REQUEST SUBMISSION
 $("requestForm").addEventListener("submit", async e => {
   e.preventDefault();
 
   const btn = $("submitBtn");
   const msg = $("requestMessage");
+  $("customerWhatsApp").classList.add("hidden");
 
   if (btn.disabled) return;
 
@@ -195,16 +210,28 @@ $("requestForm").addEventListener("submit", async e => {
   msg.textContent = "आपकी Request भेजी जा रही है...";
 
   try {
-    // INSERT ONLY: Customer को private request ID पढ़ने की जरूरत नहीं।
     const { error } = await db
       .from("service_requests")
       .insert(record);
 
     if (error) throw error;
 
+    const message =
+      "नमस्ते PIYUSH DIGITAL WORKS,\n" +
+      "मैंने वेबसाइट से एक Service Request भेजी है।\n\n" +
+      "नाम: " + record.full_name + "\n" +
+      "मोबाइल: " + record.phone + "\n" +
+      "जिला: " + record.district + "\n" +
+      "सेवा: " + record.service_type + "\n" +
+      "काम: " + (record.description || "विवरण नहीं दिया");
+
+    $("ownerWhatsAppLink").href =
+      whatsappURL(OWNER_WHATSAPP, message);
+
     $("requestForm").reset();
     msg.textContent =
-      "आपकी Request सफलतापूर्वक भेज दी गई है। हम जल्द संपर्क करेंगे।";
+      "आपकी Request सफलतापूर्वक सेव हो गई है।";
+    $("customerWhatsApp").classList.remove("hidden");
 
   } catch (error) {
     console.error("Request submission error:", error);
@@ -264,7 +291,6 @@ async function showDashboard() {
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
-
   await loadRequests();
 }
 
@@ -293,14 +319,10 @@ async function loadRequests() {
     const rows = data || [];
 
     $("totalCount").textContent = rows.length;
-    $("newCount").textContent =
-      rows.filter(x => x.status === "new").length;
-    $("pendingCount").textContent =
-      rows.filter(x => x.status === "pending").length;
-    $("processingCount").textContent =
-      rows.filter(x => x.status === "processing").length;
-    $("completedCount").textContent =
-      rows.filter(x => x.status === "completed").length;
+    $("newCount").textContent = rows.filter(x => x.status === "new").length;
+    $("pendingCount").textContent = rows.filter(x => x.status === "pending").length;
+    $("processingCount").textContent = rows.filter(x => x.status === "processing").length;
+    $("completedCount").textContent = rows.filter(x => x.status === "completed").length;
 
     $("requestList").innerHTML = rows.map(r => `
       <div class="request">
@@ -321,8 +343,11 @@ async function loadRequests() {
           <option value="rejected" ${r.status === "rejected" ? "selected" : ""}>Rejected</option>
         </select>
 
-        <button class="updateBtn" type="button"
-          data-id="${escapeHTML(r.id)}">Update Status</button>
+        <div class="actions">
+          <button class="updateBtn" type="button" data-id="${escapeHTML(r.id)}">Update Status</button>
+          <button class="whatsappStatusBtn whatsapp" type="button" data-id="${escapeHTML(r.id)}">WhatsApp Status भेजें</button>
+          <button class="whatsappContactBtn whatsapp" type="button" data-id="${escapeHTML(r.id)}">ग्राहक से WhatsApp पर संपर्क</button>
+        </div>
       </div>
     `).join("");
 
@@ -333,6 +358,14 @@ async function loadRequests() {
       btn.addEventListener("click", updateRequestStatus);
     });
 
+    document.querySelectorAll(".whatsappStatusBtn").forEach(btn => {
+      btn.addEventListener("click", sendCustomerStatusWhatsApp);
+    });
+
+    document.querySelectorAll(".whatsappContactBtn").forEach(btn => {
+      btn.addEventListener("click", contactCustomerWhatsApp);
+    });
+
   } catch (error) {
     console.error("Dashboard error:", error);
     $("dashboardMessage").textContent =
@@ -341,6 +374,15 @@ async function loadRequests() {
     loadingRequests = false;
     $("refreshBtn").disabled = false;
   }
+}
+
+// FIND REQUEST FROM DASHBOARD
+function findRequest(id) {
+  const select = document.querySelector(
+    `.statusSelect[data-id="${CSS.escape(id)}"]`
+  );
+  const requestElement = select?.closest(".request");
+  return requestElement;
 }
 
 // UPDATE REQUEST STATUS
@@ -381,20 +423,79 @@ async function updateRequestStatus(e) {
   }
 }
 
+// SEND STATUS ON WHATSAPP
+function sendCustomerStatusWhatsApp(e) {
+  const id = e.currentTarget.dataset.id;
+  const card = findRequest(id);
+  if (!card) return;
+
+  const phoneText = card.querySelector("p")?.textContent || "";
+  const phone = phoneText.replace("Mobile:", "").trim();
+  const name = card.querySelector("strong")?.textContent || "ग्राहक";
+  const status = card.querySelector(".statusSelect")?.value || "new";
+
+  const statusHindi = {
+    new: "नई Request प्राप्त हुई है",
+    pending: "आपकी Request Pending है",
+    processing: "आपके काम पर प्रक्रिया चल रही है",
+    completed: "आपका काम पूरा हो गया है",
+    rejected: "आपकी Request स्वीकार नहीं की जा सकी"
+  };
+
+  const message =
+    "नमस्ते " + name + " जी,\n" +
+    "PIYUSH DIGITAL WORKS की ओर से आपके काम का Status:\n\n" +
+    (statusHindi[status] || status) + "\n\n" +
+    "अधिक जानकारी के लिए हमसे संपर्क करें।\n" +
+    "PIYUSH DIGITAL WORKS\n" +
+    "+91 86968 79327";
+
+  const number = customerWhatsAppNumber(phone);
+  if (number.length < 10) {
+    alert("ग्राहक का मोबाइल नंबर सही नहीं है।");
+    return;
+  }
+
+  window.open(whatsappURL(number, message), "_blank", "noopener");
+}
+
+// CONTACT CUSTOMER ON WHATSAPP
+function contactCustomerWhatsApp(e) {
+  const id = e.currentTarget.dataset.id;
+  const card = findRequest(id);
+  if (!card) return;
+
+  const phoneText = card.querySelector("p")?.textContent || "";
+  const phone = phoneText.replace("Mobile:", "").trim();
+  const name = card.querySelector("strong")?.textContent || "ग्राहक";
+  const number = customerWhatsAppNumber(phone);
+
+  if (number.length < 10) {
+    alert("ग्राहक का मोबाइल नंबर सही नहीं है।");
+    return;
+  }
+
+  const message =
+    "नमस्ते " + name + " जी,\n" +
+    "मैं PIYUSH DIGITAL WORKS से बात कर रहा हूँ।\n" +
+    "आपकी Service Request के संबंध में संपर्क कर रहा हूँ।";
+
+  window.open(whatsappURL(number, message), "_blank", "noopener");
+}
+
 // REFRESH
 $("refreshBtn").addEventListener("click", loadRequests);
 
 // LOGOUT
 $("logoutBtn").addEventListener("click", async () => {
   await db.auth.signOut();
-
   $("dashboard").classList.add("hidden");
   $("loginBox").classList.remove("hidden");
   $("adminPassword").value = "";
   $("loginMessage").textContent = "आप Logout हो गए हैं।";
 });
 
-// RESTORE EXISTING ADMIN SESSION
+// RESTORE ADMIN SESSION
 db.auth.getSession().then(async ({ data, error }) => {
   if (!error && data.session) {
     await showDashboard();
@@ -402,4 +503,5 @@ db.auth.getSession().then(async ({ data, error }) => {
 });
 </script>
 </body>
-</html>
+  </html>
+  
