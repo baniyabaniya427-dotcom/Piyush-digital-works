@@ -3,505 +3,643 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>PIYUSH DIGITAL WORKS</title>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<meta name="description" content="PIYUSH DIGITAL WORKS - घर बैठे ऑनलाइन काम, ई-मित्र सहायता, सरकारी योजनाएं और डिजिटल सेवाएं।">
+<title>PIYUSH DIGITAL WORKS | Digital Services</title>
+
 <style>
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172b46}
-header{background:#102b50;color:white;padding:24px 16px;text-align:center}
-header h1{margin:0;font-size:25px}
-header p{color:#d5e5ff}
-nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
-nav a{margin:8px;color:#153d70;text-decoration:none;font-weight:bold;display:inline-block}
-.hero{background:linear-gradient(135deg,#12345d,#1976b9);color:white;text-align:center;padding:45px 18px}
-.hero h2{font-size:29px;color:white}
-button,.btn{border:0;border-radius:7px;background:#1473b9;color:white;padding:12px 19px;cursor:pointer;font-weight:bold;text-decoration:none;display:inline-block}
-button:disabled{opacity:.6;cursor:not-allowed}
-.whatsapp{background:#168b4b}
-section{max-width:950px;margin:auto;padding:28px 16px}
-h2{text-align:center;color:#153d70}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
-.card{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.card h3{color:#1765a5}
+:root {
+  --blue:#0756b5;
+  --dark:#07336b;
+  --light:#eef6ff;
+  --gold:#ffcf62;
+  --red:#ff4545;
+  --text:#243247;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,"Noto Sans Devanagari",sans-serif;
+  color:var(--text);
+  background:#f7faff;
+  line-height:1.6;
+}
+a{text-decoration:none;color:inherit}
+.container{width:min(1120px,92%);margin:auto}
+
+header{
+  background:#fff;
+  position:sticky;top:0;z-index:100;
+  box-shadow:0 2px 15px #092e5c14;
+}
+.topbar{
+  background:var(--dark);
+  color:white;text-align:center;
+  padding:7px 10px;font-size:13px;
+}
+.nav{
+  display:flex;align-items:center;justify-content:space-between;
+  gap:15px;padding:14px 0;flex-wrap:wrap;
+}
+.logo{display:flex;align-items:center;gap:10px}
+.logo-icon{
+  background:linear-gradient(135deg,#0876e8,#07336b);
+  color:white;width:45px;height:45px;border-radius:12px;
+  display:grid;place-items:center;font-weight:bold;font-size:20px;
+}
+.logo h2{font-size:19px;color:var(--dark);line-height:1.2}
+.logo small{font-size:11px;color:#64748b}
+nav{display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+nav a{font-size:14px;font-weight:600;color:#34445b}
+nav a:hover{color:var(--blue)}
+
+.btn{
+  display:inline-block;background:var(--blue);color:white;
+  padding:12px 20px;border-radius:8px;font-weight:bold;
+  border:0;cursor:pointer;transition:.2s;
+}
+.btn:hover{background:var(--dark);transform:translateY(-2px)}
+.btn-gold{background:var(--gold);color:#142b48}
+
+/* MAIN HERO BANNER */
+.hero{
+  background:#07336b;
+  color:white;padding:75px 0;
+  position:relative;overflow:hidden;
+}
+.hero-grid{
+  display:grid;grid-template-columns:1.4fr .8fr;
+  gap:35px;align-items:center;
+}
+.tag{
+  display:inline-block;
+  background:#ffffff20;border:1px solid #ffffff55;
+  padding:7px 15px;border-radius:30px;
+  font-size:14px;color:var(--gold);
+  font-weight:bold;
+}
+.hero h1{
+  font-size:clamp(30px,5vw,47px);
+  line-height:1.35;margin:18px 0;
+  color:white;
+}
+.hero h1 .red-word{color:var(--red)}
+.hero h1 .gold-word{color:var(--gold);font-style:italic}
+.hero p{
+  font-size:17px;color:#e4efff;
+  max-width:650px;margin-bottom:25px;
+}
+.hero-card{
+  background:white;color:var(--dark);
+  padding:28px;border-radius:18px;
+  box-shadow:0 15px 35px #001d4435;
+}
+.hero-card h3{font-size:22px;margin-bottom:12px}
+.hero-card p{color:#53657c;font-size:14px;margin:0 0 15px}
+.hero-card li{
+  list-style:none;padding:7px 0;
+  border-bottom:1px solid #edf1f7;font-size:14px;
+}
+.hero-card li:before{
+  content:"✓";color:#07844c;
+  font-weight:bold;margin-right:9px;
+}
+
+section{padding:65px 0}
+.section-head{text-align:center;margin-bottom:32px}
+.section-head span{
+  color:var(--blue);font-weight:bold;font-size:13px;
+  text-transform:uppercase;
+}
+.section-head h2{
+  font-size:30px;color:var(--dark);margin:6px 0;
+}
+.section-head p{color:#64748b}
+
+.grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.service-card{
+  background:white;border:1px solid #e5edf7;
+  border-radius:14px;padding:22px;
+  box-shadow:0 5px 18px #0b39700b;
+  transition:.2s;
+}
+.service-card:hover{
+  transform:translateY(-5px);
+  box-shadow:0 12px 25px #0b397018;
+}
+.service-icon{
+  width:48px;height:48px;border-radius:12px;
+  background:#eaf3ff;display:grid;
+  place-items:center;font-size:24px;margin-bottom:13px;
+}
+.service-card h3{
+  font-size:18px;color:var(--dark);margin-bottom:6px;
+}
+.service-card p{
+  font-size:14px;color:#64748b;margin-bottom:14px;
+}
+.card-link{color:var(--blue);font-weight:bold;font-size:14px}
+
+.schemes{background:#edf5ff}
+.scheme-card{border-top:4px solid var(--blue)}
+.notice{
+  margin-top:25px;background:#fff8e7;
+  border:1px solid #f4dfaa;color:#73520d;
+  padding:15px;border-radius:10px;font-size:13px;
+}
+
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:35px;align-items:center;
+}
+.about-panel{
+  background:linear-gradient(135deg,#07336b,#0877d9);
+  color:white;border-radius:18px;padding:30px;
+}
+.about-panel h3{font-size:25px;margin-bottom:12px}
+.about-panel p{color:#e6f0ff}
+.about-points{display:grid;gap:13px}
+.about-point{
+  background:white;padding:15px;
+  border-radius:10px;border:1px solid #e7eef7;
+}
+.about-point strong{color:var(--dark)}
+
+.contact{background:#07336b;color:white}
+.contact .section-head h2{color:white}
+.contact .section-head p{color:#d6e7ff}
+.contact-grid{
+  display:grid;grid-template-columns:1fr 1fr;gap:25px;
+}
+.contact-box{
+  background:white;color:var(--text);
+  padding:25px;border-radius:15px;
+}
+.contact-box h3{color:var(--dark);margin-bottom:14px}
+.contact-item{
+  padding:9px 0;border-bottom:1px solid #edf1f7;
+  font-size:14px;
+}
 form{display:grid;gap:12px}
-input,textarea,select{width:100%;padding:13px;border:1px solid #ccd5e2;border-radius:7px;font-size:15px;background:white}
-textarea{min-height:90px}
-.panel{background:white;padding:20px;border-radius:12px;box-shadow:0 3px 12px #0001}
-.hidden{display:none!important}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
-.stat{background:#edf5ff;padding:15px;border-radius:9px;text-align:center}
-.stat strong{display:block;font-size:24px;color:#1765a5}
-.request{border:1px solid #dce4ed;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
-.small{font-size:13px;color:#64748b}
-footer{background:#102b50;color:white;text-align:center;padding:24px}
-#requestMessage,#loginMessage,#dashboardMessage{font-weight:bold;overflow-wrap:anywhere}
-.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+input,select,textarea{
+  width:100%;padding:13px;
+  border:1px solid #d7e1ee;border-radius:8px;
+  font:inherit;font-size:14px;background:#fff;
+}
+textarea{min-height:95px;resize:vertical}
+form .btn{width:100%;font-size:15px}
+.form-note{font-size:12px;color:#64748b}
+
+footer{
+  background:#041f42;color:#d8e7fa;
+  padding:30px 0 18px;
+}
+.footer-row{
+  display:flex;justify-content:space-between;
+  gap:20px;flex-wrap:wrap;
+}
+footer h3{color:white;margin-bottom:7px}
+footer p{font-size:13px;color:#bdcde1}
+.socials{display:flex;gap:10px;margin-top:13px}
+.social-icon{
+  width:38px;height:38px;
+  border:1px solid #ffffff55;border-radius:50%;
+  display:grid;place-items:center;
+  color:white;font-weight:bold;font-size:15px;
+}
+.copyright{
+  text-align:center;border-top:1px solid #ffffff25;
+  margin-top:22px;padding-top:15px;font-size:12px;
+}
+.float-wa{
+  position:fixed;right:18px;bottom:18px;z-index:90;
+  background:#20bd64;color:white;
+  border-radius:50px;padding:13px 18px;
+  font-weight:bold;box-shadow:0 5px 18px #0003;
+}
+
+@media(max-width:800px){
+  .hero-grid,.about-grid,.contact-grid{grid-template-columns:1fr}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  nav{gap:12px}
+}
+@media(max-width:520px){
+  .grid{grid-template-columns:1fr}
+  .hero{padding:48px 0}
+  section{padding:48px 0}
+  .nav{justify-content:center}
+  nav{justify-content:center}
+  .logo{width:100%;justify-content:center}
+  .section-head h2{font-size:25px}
+}
 </style>
 </head>
+
 <body>
 
+<div class="topbar">
+  डिजिटल सेवाएं • ऑनलाइन आवेदन सहायता • सरकारी योजनाओं की जानकारी
+</div>
+
 <header>
-<h1>PIYUSH DIGITAL WORKS</h1>
-<p>आपकी डिजिटल सेवाएँ, अब आसान | Your Digital Service Partner</p>
+  <div class="container nav">
+    <a class="logo" href="#home">
+      <div class="logo-icon">PD</div>
+      <div>
+        <h2>PIYUSH DIGITAL WORKS</h2>
+        <small>Digital Services & Solutions</small>
+      </div>
+    </a>
+
+    <nav>
+      <a href="#home">होम</a>
+      <a href="#services">सेवाएं</a>
+      <a href="#schemes">सरकारी योजनाएं</a>
+      <a href="#about">हमारे बारे में</a>
+      <a href="#contact">संपर्क</a>
+    </nav>
+
+    <a class="btn" href="https://wa.me/918696879327" target="_blank">WhatsApp</a>
+  </div>
 </header>
 
-<nav>
-<a href="#home">Home</a>
-<a href="#services">Services</a>
-<a href="#request">Apply</a>
-<a href="#about">About</a>
-<a href="#admin">Admin</a>
-</nav>
+<main>
 
-<div class="hero" id="home">
-<h2>डिजिटल सेवाओं का एक नया प्लेटफॉर्म</h2>
-<p>e-Mitra Assistance | Online Forms | Digital Services</p>
-<a class="btn" href="#request">अपनी Request भेजें</a>
-</div>
+<!-- HOME BANNER -->
+<section class="hero" id="home">
+  <div class="container hero-grid">
 
+    <div>
+      <span class="tag">🏠 घर बैठे • आसान डिजिटल सेवाएं</span>
+
+      <h1>
+        अब आपका हर जरूरी
+        <span class="red-word">ऑनलाइन काम</span>
+        <span class="gold-word">आपके घर बैठे!</span>
+      </h1>
+
+      <p>
+        बस WhatsApp पर अपनी जरूरत बताएं और पाएं सही मार्गदर्शन।
+        ई-मित्र सहायता, ऑनलाइन फॉर्म, दस्तावेज़ और सरकारी योजनाओं
+        से जुड़ी जानकारी के लिए हमसे संपर्क करें।
+      </p>
+
+      <a class="btn btn-gold" href="#contact">सेवा के लिए संपर्क करें</a>
+
+      <a class="btn"
+         style="background:#ffffff20;border:1px solid #ffffff70;margin-left:8px"
+         href="#services">हमारी सेवाएं देखें</a>
+    </div>
+
+    <div class="hero-card">
+      <h3>हमारी प्रमुख सेवाएं</h3>
+      <p>आपकी जरूरत के अनुसार डिजिटल सहायता।</p>
+      <ul>
+        <li>ई-मित्र एवं ऑनलाइन फॉर्म सहायता</li>
+        <li>पेंशन एवं सरकारी योजना संबंधी सहायता</li>
+        <li>प्रमाण पत्र एवं दस्तावेज़ सहायता</li>
+        <li>शिक्षा एवं छात्रवृत्ति आवेदन सहायता</li>
+        <li>अन्य डिजिटल सेवाएं</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<!-- SERVICES -->
 <section id="services">
-<h2>हमारी सेवाएँ | Our Services</h2>
-<div class="grid">
-<div class="card"><h3>🏛️ e-Mitra Assistance</h3><p>ई-मित्र संबंधित सहायता।</p></div>
-<div class="card"><h3>📝 Online Forms</h3><p>ऑनलाइन आवेदन फॉर्म सहायता।</p></div>
-<div class="card"><h3>📄 Document Support</h3><p>डिजिटल दस्तावेज सहायता।</p></div>
-<div class="card"><h3>💻 Digital Services</h3><p>अन्य डिजिटल सेवाएँ।</p></div>
-<div class="card"><h3>🏢 Government Schemes</h3><p>सरकारी योजनाओं की जानकारी।</p></div>
-</div>
+  <div class="container">
+    <div class="section-head">
+      <span>Our Services</span>
+      <h2>हमारी डिजिटल सेवाएं</h2>
+      <p>अपनी जरूरत की सेवा चुनें और सीधे WhatsApp पर पूछताछ करें।</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="service-card">
+        <div class="service-icon">🖥️</div>
+        <h3>ई-मित्र सहायता</h3>
+        <p>ई-मित्र से संबंधित ऑनलाइन कार्यों और आवेदन में सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('ई-मित्र सहायता')">जानकारी लें →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📝</div>
+        <h3>ऑनलाइन फॉर्म</h3>
+        <p>सरकारी एवं अन्य ऑनलाइन आवेदन फॉर्म भरने में सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('ऑनलाइन फॉर्म')">जानकारी लें →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">📄</div>
+        <h3>दस्तावेज़ सहायता</h3>
+        <p>आवश्यक दस्तावेजों और प्रमाण पत्रों से संबंधित मार्गदर्शन।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('दस्तावेज़ सहायता')">जानकारी लें →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🎓</div>
+        <h3>शिक्षा एवं छात्रवृत्ति</h3>
+        <p>छात्रवृत्ति, प्रवेश और शिक्षा संबंधी ऑनलाइन आवेदन सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('शिक्षा एवं छात्रवृत्ति')">जानकारी लें →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">🏛️</div>
+        <h3>सरकारी योजना जानकारी</h3>
+        <p>सरकारी योजनाओं की पात्रता और आवेदन प्रक्रिया की जानकारी।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('सरकारी योजना जानकारी')">जानकारी लें →</a>
+      </div>
+
+      <div class="service-card">
+        <div class="service-icon">💻</div>
+        <h3>अन्य डिजिटल सेवाएं</h3>
+        <p>अन्य ऑनलाइन एवं डिजिटल कार्यों के लिए संपर्क करें।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('अन्य डिजिटल सेवाएं')">जानकारी लें →</a>
+      </div>
+
+    </div>
+  </div>
 </section>
 
-<section id="request">
-<h2>Service Request | सेवा अनुरोध</h2>
-<div class="panel">
-<p>अपनी जानकारी भरें। हमारी टीम आपसे संपर्क करेगी।</p>
-<form id="requestForm">
-<input id="name" placeholder="पूरा नाम / Full Name" required maxlength="100">
-<input id="phone" type="tel" placeholder="मोबाइल नंबर / Mobile Number" required maxlength="15">
-<input id="email" type="email" placeholder="Email (Optional)" maxlength="150">
-<input id="district" placeholder="जिला / District" required maxlength="100">
-<select id="service" required>
-<option value="">सेवा चुनें / Select Service</option>
-<option value="e-Mitra Assistance">e-Mitra Assistance</option>
-<option value="Online Forms">Online Forms</option>
-<option value="Document Support">Document Support</option>
-<option value="Government Schemes">Government Schemes</option>
-<option value="Other Digital Services">Other Digital Services</option>
-</select>
-<textarea id="description" placeholder="अपने काम का विवरण / Describe your work" maxlength="2000"></textarea>
-<button id="submitBtn" type="submit">Request Submit करें</button>
-</form>
-<p id="requestMessage" role="status" aria-live="polite"></p>
-<div id="customerWhatsApp" class="hidden">
-<a id="ownerWhatsAppLink" class="btn whatsapp" href="#" target="_blank" rel="noopener">WhatsApp पर Request भेजें</a>
-</div>
-</div>
+<!-- GOVERNMENT SCHEMES -->
+<section class="schemes" id="schemes">
+  <div class="container">
+    <div class="section-head">
+      <span>Government Services</span>
+      <h2>सरकारी योजनाएं एवं सेवाएं</h2>
+      <p>इन सेवाओं के बारे में जानकारी और आवेदन सहायता के लिए संपर्क करें।</p>
+    </div>
+
+    <div class="grid">
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">👴</div>
+        <h3>पेंशन सेवाएं</h3>
+        <p>वृद्धावस्था, विधवा एवं दिव्यांग पेंशन संबंधी सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('पेंशन सेवाएं')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">🌾</div>
+        <h3>PM किसान योजना</h3>
+        <p>आवेदन, e-KYC और किस्त संबंधी जानकारी एवं सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('PM किसान योजना')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">🏠</div>
+        <h3>PM आवास योजना</h3>
+        <p>आवास योजना की जानकारी एवं आवेदन संबंधी सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('PM आवास योजना')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">👷</div>
+        <h3>मनरेगा</h3>
+        <p>जॉब कार्ड और रोजगार से संबंधित जानकारी एवं सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('मनरेगा')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">🪪</div>
+        <h3>जन आधार एवं आधार</h3>
+        <p>जन आधार और आधार से संबंधित उपलब्ध सेवाओं की जानकारी।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('जन आधार एवं आधार')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">🍚</div>
+        <h3>राशन कार्ड</h3>
+        <p>राशन कार्ड से संबंधित आवेदन एवं जानकारी में सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('राशन कार्ड')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">📃</div>
+        <h3>प्रमाण पत्र</h3>
+        <p>आय, जाति एवं मूल निवास प्रमाण पत्र संबंधी सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('प्रमाण पत्र')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">💡</div>
+        <h3>बिजली बिल</h3>
+        <p>बिजली बिल और उपलब्ध ऑनलाइन भुगतान सेवाओं की सहायता।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('बिजली बिल')">पूछताछ करें →</a>
+      </div>
+
+      <div class="service-card scheme-card">
+        <div class="service-icon">📱</div>
+        <h3>अन्य ऑनलाइन सेवाएं</h3>
+        <p>अन्य सरकारी और डिजिटल सेवाओं की जानकारी के लिए संपर्क करें।</p>
+        <a class="card-link" href="#contact" onclick="chooseService('अन्य ऑनलाइन सेवाएं')">पूछताछ करें →</a>
+      </div>
+
+    </div>
+
+    <div class="notice">
+      <strong>महत्वपूर्ण सूचना:</strong>
+      सरकारी योजनाओं की पात्रता, आवेदन की प्रक्रिया, स्वीकृति और लाभ का
+      निर्णय संबंधित सरकारी विभाग द्वारा किया जाता है।
+      हम किसी योजना में लाभ या आवेदन स्वीकृति की गारंटी नहीं देते।
+    </div>
+  </div>
 </section>
 
+<!-- ABOUT -->
 <section id="about">
-<h2>हमारे बारे में | About Us</h2>
-<div class="card">
-<p>PIYUSH DIGITAL WORKS राजस्थान में डिजिटल सेवाओं, e-Mitra सहायता और ऑनलाइन फॉर्म सपोर्ट के लिए समर्पित प्लेटफॉर्म है।</p>
-<p>हम ग्राहकों से सीधे जुड़कर उनकी सेवा रिक्वेस्ट संभालते हैं।</p>
-<p class="small">सेवाएँ पात्रता, उपलब्धता और लागू नियमों के अधीन हैं। हम किसी सरकारी आवेदन की स्वीकृति की गारंटी नहीं देते।</p>
-</div>
+  <div class="container about-grid">
+
+    <div class="about-panel">
+      <h3>PIYUSH DIGITAL WORKS</h3>
+      <p>
+        हमारा उद्देश्य लोगों को डिजिटल सेवाओं, ऑनलाइन आवेदन और सरकारी
+        योजनाओं से जुड़ी जानकारी आसानी से उपलब्ध कराने में सहायता करना है।
+      </p>
+      <br>
+      <p>
+        <strong>स्थानीय पहचान:</strong><br>
+        श्री खेमदास जी ई-मित्र & AI स्टूडियो
+      </p>
+    </div>
+
+    <div>
+      <div class="section-head" style="text-align:left;margin-bottom:18px">
+        <span>About Us</span>
+        <h2>हमारे बारे में</h2>
+        <p>सरल संपर्क, डिजिटल सहायता और उपयोगी जानकारी।</p>
+      </div>
+
+      <div class="about-points">
+        <div class="about-point"><strong>व्यवसाय:</strong> PIYUSH DIGITAL WORKS</div>
+        <div class="about-point"><strong>संपर्क व्यक्ति:</strong> Prem Baniya</div>
+        <div class="about-point"><strong>स्थान:</strong> बिखरनिया खुर्द, नागौर, राजस्थान</div>
+        <div class="about-point"><strong>संपर्क माध्यम:</strong> WhatsApp एवं Email</div>
+      </div>
+    </div>
+
+  </div>
 </section>
 
-<section id="admin">
-<h2>Admin Dashboard</h2>
-<div class="panel" id="loginBox">
-<h3>Admin Login</h3>
-<form id="loginForm">
-<input id="adminEmail" type="email" placeholder="Admin Email" required autocomplete="username">
-<input id="adminPassword" type="password" placeholder="Password" required autocomplete="current-password">
-<button id="loginBtn" type="submit">Login</button>
-</form>
-<p id="loginMessage" role="status" aria-live="polite"></p>
-</div>
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="container">
 
-<div class="panel hidden" id="dashboard">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
-<h3>Welcome Admin</h3>
-<button id="logoutBtn" type="button">Logout</button>
-</div>
-<div class="stats">
-<div class="stat"><strong id="totalCount">0</strong>Total</div>
-<div class="stat"><strong id="newCount">0</strong>New</div>
-<div class="stat"><strong id="pendingCount">0</strong>Pending</div>
-<div class="stat"><strong id="processingCount">0</strong>Processing</div>
-<div class="stat"><strong id="completedCount">0</strong>Completed</div>
-</div>
-<h3>Customer Requests</h3>
-<button id="refreshBtn" type="button">Refresh Requests</button>
-<div id="requestList"></div>
-<p id="dashboardMessage" role="status" aria-live="polite"></p>
-</div>
+    <div class="section-head">
+      <span style="color:#ffca57">Contact Us</span>
+      <h2>अपनी सेवा के लिए संपर्क करें</h2>
+      <p>नीचे जानकारी भरें। WhatsApp खुलेगा, वहां Send बटन दबाकर संदेश भेजें।</p>
+    </div>
+
+    <div class="contact-grid">
+
+      <div class="contact-box">
+        <h3>संपर्क विवरण</h3>
+
+        <div class="contact-item">👤 <strong>नाम:</strong> Prem Baniya</div>
+        <div class="contact-item">🏢 <strong>व्यवसाय:</strong> PIYUSH DIGITAL WORKS</div>
+        <div class="contact-item">📍 <strong>पता:</strong> बिखरनिया खुर्द, नागौर, राजस्थान, भारत</div>
+        <div class="contact-item">📞 <strong>मोबाइल:</strong> +91 86968 79327</div>
+        <div class="contact-item">✉️ <strong>Email:</strong> baniyabaniya427@gmail.com</div>
+
+        <br>
+        <a class="btn" href="https://wa.me/918696879327" target="_blank">
+          WhatsApp पर सीधे संपर्क करें
+        </a>
+      </div>
+
+      <div class="contact-box">
+        <h3>सेवा पूछताछ फॉर्म</h3>
+
+        <form id="inquiryForm">
+          <input id="name" type="text" placeholder="आपका पूरा नाम" required>
+
+          <input id="mobile" type="tel"
+                 placeholder="आपका मोबाइल नंबर"
+                 maxlength="10"
+                 pattern="[0-9]{10}" required>
+
+          <input id="district" type="text" placeholder="जिला / गांव">
+
+          <select id="service" required>
+            <option value="">अपनी सेवा चुनें</option>
+            <option>ई-मित्र सहायता</option>
+            <option>ऑनलाइन फॉर्म</option>
+            <option>दस्तावेज़ सहायता</option>
+            <option>शिक्षा एवं छात्रवृत्ति</option>
+            <option>सरकारी योजना जानकारी</option>
+            <option>पेंशन सेवाएं</option>
+            <option>PM किसान योजना</option>
+            <option>PM आवास योजना</option>
+            <option>मनरेगा</option>
+            <option>जन आधार एवं आधार</option>
+            <option>राशन कार्ड</option>
+            <option>प्रमाण पत्र</option>
+            <option>बिजली बिल</option>
+            <option>अन्य ऑनलाइन सेवाएं</option>
+          </select>
+
+          <textarea id="message"
+                    placeholder="अपनी समस्या या जरूरत लिखें"></textarea>
+
+          <button class="btn" type="submit">
+            WhatsApp पर संदेश भेजें
+          </button>
+
+          <p class="form-note">
+            आपकी जानकारी वेबसाइट पर सेव नहीं होती।
+            WhatsApp खुलने के बाद संदेश भेजने के लिए Send दबाएं।
+          </p>
+        </form>
+      </div>
+
+    </div>
+  </div>
 </section>
 
+</main>
+
+<!-- FOOTER -->
 <footer>
-<p>© 2026 PIYUSH DIGITAL WORKS</p>
-<p>Digital Services Across Rajasthan</p>
-<p>Contact: +91 86968 79327 | baniyabaniya427@gmail.com</p>
-</footer>
+  <div class="container">
+    <div class="footer-row">
 
-<script>
-"use strict";
+      <div>
+        <h3>PIYUSH DIGITAL WORKS</h3>
+        <p>Digital Services & Solutions</p>
+        <p>Prem Baniya | Nagaur, Rajasthan</p>
+      </div>
 
-// SUPABASE CONNECTION
-const SUPABASE_URL = "https://edeuywsmkurjeqyqjmjc.supabase.co";
-const SUPABASE_KEY = "sb_publishable_ecz4h3-NiyfA0IKzLm_9bQ_2j7QkG2I";
-const ADMIN_EMAIL = "baniyabaniya427@gmail.com";
-const OWNER_WHATSAPP = "918696879327";
+      <div>
+        <h3>हमसे जुड़ें</h3>
+        <p>सोशल मीडिया पर हमारे पेज के लिंक जल्द जोड़े जाएंगे।</p>
 
-const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
-const $ = id => document.getElementById(id);
-
-let loadingRequests = false;
-
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, c => ({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
-  }[c]));
-}
-
-function isAuthorizedAdmin(user) {
-  return !!user &&
-    (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
-}
-
-function whatsappURL(number, message) {
-  const cleanNumber = String(number || "").replace(/\D/g, "");
-  return "https://wa.me/" + cleanNumber +
-    "?text=" + encodeURIComponent(message);
-}
-
-function customerWhatsAppNumber(phone) {
-  let number = String(phone || "").replace(/\D/g, "");
-  if (number.length === 10) number = "91" + number;
-  return number;
-}
-
-// CUSTOMER REQUEST SUBMISSION
-$("requestForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const btn = $("submitBtn");
-  const msg = $("requestMessage");
-  $("customerWhatsApp").classList.add("hidden");
-
-  if (btn.disabled) return;
-
-  const record = {
-    full_name: $("name").value.trim(),
-    phone: $("phone").value.trim(),
-    email: $("email").value.trim() || null,
-    district: $("district").value.trim(),
-    service_type: $("service").value,
-    description: $("description").value.trim() || null
-  };
-
-  if (!record.full_name || !record.phone ||
-      !record.district || !record.service_type) {
-    msg.textContent = "कृपया सभी जरूरी जानकारी भरें।";
-    return;
-  }
-
-  btn.disabled = true;
-  msg.textContent = "आपकी Request भेजी जा रही है...";
-
-  try {
-    const { error } = await db
-      .from("service_requests")
-      .insert(record);
-
-    if (error) throw error;
-
-    const message =
-      "नमस्ते PIYUSH DIGITAL WORKS,\n" +
-      "मैंने वेबसाइट से एक Service Request भेजी है।\n\n" +
-      "नाम: " + record.full_name + "\n" +
-      "मोबाइल: " + record.phone + "\n" +
-      "जिला: " + record.district + "\n" +
-      "सेवा: " + record.service_type + "\n" +
-      "काम: " + (record.description || "विवरण नहीं दिया");
-
-    $("ownerWhatsAppLink").href =
-      whatsappURL(OWNER_WHATSAPP, message);
-
-    $("requestForm").reset();
-    msg.textContent =
-      "आपकी Request सफलतापूर्वक सेव हो गई है।";
-    $("customerWhatsApp").classList.remove("hidden");
-
-  } catch (error) {
-    console.error("Request submission error:", error);
-    msg.textContent =
-      "Request नहीं भेजी गई। कृपया कुछ देर बाद दोबारा प्रयास करें।";
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-// ADMIN LOGIN
-$("loginForm").addEventListener("submit", async e => {
-  e.preventDefault();
-
-  const btn = $("loginBtn");
-  const msg = $("loginMessage");
-
-  btn.disabled = true;
-  msg.textContent = "Logging in...";
-
-  try {
-    const { data, error } = await db.auth.signInWithPassword({
-      email: $("adminEmail").value.trim(),
-      password: $("adminPassword").value
-    });
-
-    if (error) throw error;
-
-    if (!isAuthorizedAdmin(data.user)) {
-      await db.auth.signOut();
-      throw new Error("यह Admin Account अधिकृत नहीं है।");
-    }
-
-    msg.textContent = "";
-    await showDashboard();
-
-  } catch (error) {
-    console.error("Admin login error:", error);
-    msg.textContent =
-      error.message === "यह Admin Account अधिकृत नहीं है।"
-      ? error.message
-      : "Login असफल। Email और Password जाँचें।";
-  } finally {
-    btn.disabled = false;
-  }
-});
-
-// DASHBOARD VISIBILITY
-async function showDashboard() {
-  const { data, error } = await db.auth.getUser();
-
-  if (error || !isAuthorizedAdmin(data.user)) {
-    $("dashboard").classList.add("hidden");
-    $("loginBox").classList.remove("hidden");
-    return;
-  }
-
-  $("loginBox").classList.add("hidden");
-  $("dashboard").classList.remove("hidden");
-  await loadRequests();
-}
-
-// LOAD CUSTOMER REQUESTS
-async function loadRequests() {
-  if (loadingRequests) return;
-
-  loadingRequests = true;
-  $("dashboardMessage").textContent = "Loading...";
-  $("refreshBtn").disabled = true;
-
-  try {
-    const { data: authData, error: authError } = await db.auth.getUser();
-
-    if (authError || !isAuthorizedAdmin(authData.user)) {
-      throw new Error("Admin session नहीं मिली। कृपया दोबारा Login करें।");
-    }
-
-    const { data, error } = await db
-      .from("service_requests")
-      .select("*")
-      .order("created_at", { ascending: false });
-
-    if (error) throw error;
-
-    const rows = data || [];
-
-    $("totalCount").textContent = rows.length;
-    $("newCount").textContent = rows.filter(x => x.status === "new").length;
-    $("pendingCount").textContent = rows.filter(x => x.status === "pending").length;
-    $("processingCount").textContent = rows.filter(x => x.status === "processing").length;
-    $("completedCount").textContent = rows.filter(x => x.status === "completed").length;
-
-    $("requestList").innerHTML = rows.map(r => `
-      <div class="request">
-        <strong>${escapeHTML(r.full_name)}</strong>
-        <p>Mobile: ${escapeHTML(r.phone)}</p>
-        <p>Email: ${escapeHTML(r.email || "-")}</p>
-        <p>District: ${escapeHTML(r.district)}</p>
-        <p>Service: ${escapeHTML(r.service_type)}</p>
-        <p>Description: ${escapeHTML(r.description || "-")}</p>
-        <p class="small">Request ID: ${escapeHTML(r.id)}</p>
-        <p>Status: ${escapeHTML(r.status || "new")}</p>
-
-        <select class="statusSelect" data-id="${escapeHTML(r.id)}">
-          <option value="new" ${r.status === "new" ? "selected" : ""}>New</option>
-          <option value="pending" ${r.status === "pending" ? "selected" : ""}>Pending</option>
-          <option value="processing" ${r.status === "processing" ? "selected" : ""}>Processing</option>
-          <option value="completed" ${r.status === "completed" ? "selected" : ""}>Completed</option>
-          <option value="rejected" ${r.status === "rejected" ? "selected" : ""}>Rejected</option>
-        </select>
-
-        <div class="actions">
-          <button class="updateBtn" type="button" data-id="${escapeHTML(r.id)}">Update Status</button>
-          <button class="whatsappStatusBtn whatsapp" type="button" data-id="${escapeHTML(r.id)}">WhatsApp Status भेजें</button>
-          <button class="whatsappContactBtn whatsapp" type="button" data-id="${escapeHTML(r.id)}">ग्राहक से WhatsApp पर संपर्क</button>
+        <div class="socials">
+          <span class="social-icon" title="Facebook">f</span>
+          <span class="social-icon" title="Instagram">◎</span>
+          <span class="social-icon" title="WhatsApp">◉</span>
+          <span class="social-icon" title="X">𝕏</span>
         </div>
       </div>
-    `).join("");
 
-    $("dashboardMessage").textContent =
-      rows.length ? "" : "अभी कोई Request नहीं है।";
+    </div>
 
-    document.querySelectorAll(".updateBtn").forEach(btn => {
-      btn.addEventListener("click", updateRequestStatus);
-    });
+    <div class="copyright">
+      © <span id="year"></span> PIYUSH DIGITAL WORKS. All Rights Reserved.
+    </div>
+  </div>
+</footer>
 
-    document.querySelectorAll(".whatsappStatusBtn").forEach(btn => {
-      btn.addEventListener("click", sendCustomerStatusWhatsApp);
-    });
+<a class="float-wa" href="https://wa.me/918696879327" target="_blank">
+  WhatsApp करें
+</a>
 
-    document.querySelectorAll(".whatsappContactBtn").forEach(btn => {
-      btn.addEventListener("click", contactCustomerWhatsApp);
-    });
-
-  } catch (error) {
-    console.error("Dashboard error:", error);
-    $("dashboardMessage").textContent =
-      error.message || "Requests लोड नहीं हुईं।";
-  } finally {
-    loadingRequests = false;
-    $("refreshBtn").disabled = false;
-  }
+<script>
+function chooseService(serviceName){
+  document.getElementById("service").value = serviceName;
 }
 
-// FIND REQUEST FROM DASHBOARD
-function findRequest(id) {
-  const select = document.querySelector(
-    `.statusSelect[data-id="${CSS.escape(id)}"]`
-  );
-  const requestElement = select?.closest(".request");
-  return requestElement;
-}
+document.getElementById("inquiryForm").addEventListener("submit",function(e){
+  e.preventDefault();
 
-// UPDATE REQUEST STATUS
-async function updateRequestStatus(e) {
-  const btn = e.currentTarget;
-  const id = btn.dataset.id;
-  const select = document.querySelector(
-    `.statusSelect[data-id="${CSS.escape(id)}"]`
-  );
+  const name = document.getElementById("name").value.trim();
+  const mobile = document.getElementById("mobile").value.trim();
+  const district = document.getElementById("district").value.trim();
+  const service = document.getElementById("service").value;
+  const message = document.getElementById("message").value.trim();
 
-  if (!select) return;
-
-  btn.disabled = true;
-
-  try {
-    const { data: authData, error: authError } = await db.auth.getUser();
-
-    if (authError || !isAuthorizedAdmin(authData.user)) {
-      throw new Error("Admin authorization नहीं मिली।");
-    }
-
-    const { error } = await db
-      .from("service_requests")
-      .update({ status: select.value })
-      .eq("id", id);
-
-    if (error) throw error;
-
-    $("dashboardMessage").textContent = "Status सफलतापूर्वक Update हुआ।";
-    await loadRequests();
-
-  } catch (error) {
-    console.error("Status update error:", error);
-    $("dashboardMessage").textContent =
-      error.message || "Status Update नहीं हुआ।";
-  } finally {
-    btn.disabled = false;
-  }
-}
-
-// SEND STATUS ON WHATSAPP
-function sendCustomerStatusWhatsApp(e) {
-  const id = e.currentTarget.dataset.id;
-  const card = findRequest(id);
-  if (!card) return;
-
-  const phoneText = card.querySelector("p")?.textContent || "";
-  const phone = phoneText.replace("Mobile:", "").trim();
-  const name = card.querySelector("strong")?.textContent || "ग्राहक";
-  const status = card.querySelector(".statusSelect")?.value || "new";
-
-  const statusHindi = {
-    new: "नई Request प्राप्त हुई है",
-    pending: "आपकी Request Pending है",
-    processing: "आपके काम पर प्रक्रिया चल रही है",
-    completed: "आपका काम पूरा हो गया है",
-    rejected: "आपकी Request स्वीकार नहीं की जा सकी"
-  };
-
-  const message =
-    "नमस्ते " + name + " जी,\n" +
-    "PIYUSH DIGITAL WORKS की ओर से आपके काम का Status:\n\n" +
-    (statusHindi[status] || status) + "\n\n" +
-    "अधिक जानकारी के लिए हमसे संपर्क करें।\n" +
-    "PIYUSH DIGITAL WORKS\n" +
-    "+91 86968 79327";
-
-  const number = customerWhatsAppNumber(phone);
-  if (number.length < 10) {
-    alert("ग्राहक का मोबाइल नंबर सही नहीं है।");
+  if(!/^[0-9]{10}$/.test(mobile)){
+    alert("कृपया 10 अंकों का सही मोबाइल नंबर भरें।");
     return;
   }
 
-  window.open(whatsappURL(number, message), "_blank", "noopener");
-}
+  const text =
+`नमस्ते Prem जी,
 
-// CONTACT CUSTOMER ON WHATSAPP
-function contactCustomerWhatsApp(e) {
-  const id = e.currentTarget.dataset.id;
-  const card = findRequest(id);
-  if (!card) return;
+मुझे आपकी वेबसाइट PIYUSH DIGITAL WORKS से संपर्क करना है।
 
-  const phoneText = card.querySelector("p")?.textContent || "";
-  const phone = phoneText.replace("Mobile:", "").trim();
-  const name = card.querySelector("strong")?.textContent || "ग्राहक";
-  const number = customerWhatsAppNumber(phone);
+नाम: ${name}
+मोबाइल: ${mobile}
+जिला / गांव: ${district || "नहीं बताया"}
+सेवा: ${service}
+विवरण: ${message || "कृपया मुझसे संपर्क करें।"}
 
-  if (number.length < 10) {
-    alert("ग्राहक का मोबाइल नंबर सही नहीं है।");
-    return;
-  }
+कृपया मुझे इस सेवा के बारे में जानकारी दें।`;
 
-  const message =
-    "नमस्ते " + name + " जी,\n" +
-    "मैं PIYUSH DIGITAL WORKS से बात कर रहा हूँ।\n" +
-    "आपकी Service Request के संबंध में संपर्क कर रहा हूँ।";
+  const whatsappURL =
+    "https://wa.me/918696879327?text=" + encodeURIComponent(text);
 
-  window.open(whatsappURL(number, message), "_blank", "noopener");
-}
-
-// REFRESH
-$("refreshBtn").addEventListener("click", loadRequests);
-
-// LOGOUT
-$("logoutBtn").addEventListener("click", async () => {
-  await db.auth.signOut();
-  $("dashboard").classList.add("hidden");
-  $("loginBox").classList.remove("hidden");
-  $("adminPassword").value = "";
-  $("loginMessage").textContent = "आप Logout हो गए हैं।";
+  window.open(whatsappURL,"_blank");
 });
 
-// RESTORE ADMIN SESSION
-db.auth.getSession().then(async ({ data, error }) => {
-  if (!error && data.session) {
-    await showDashboard();
-  }
-});
+document.getElementById("year").textContent =
+  new Date().getFullYear();
 </script>
+
 </body>
-  </html>
-  
+          </html>
+          
