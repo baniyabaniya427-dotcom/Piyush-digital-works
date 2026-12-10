@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
@@ -11,11 +12,12 @@ body{margin:0;font-family:Arial,sans-serif;background:#f3f6fb;color:#172b46}
 header{background:#102b50;color:white;padding:24px 16px;text-align:center}
 header h1{margin:0;font-size:25px}
 header p{color:#d5e5ff}
-nav{background:white;padding:14px;text-align:center}
-nav a{margin:8px;color:#153d70;text-decoration:none;font-weight:bold}
+nav{background:white;padding:14px;text-align:center;position:sticky;top:0;z-index:5}
+nav a{margin:8px;color:#153d70;text-decoration:none;font-weight:bold;display:inline-block}
 .hero{background:linear-gradient(135deg,#12345d,#1976b9);color:white;text-align:center;padding:45px 18px}
-.hero h2{font-size:29px}
+.hero h2{font-size:29px;color:white}
 button,.btn{border:0;border-radius:7px;background:#1473b9;color:white;padding:12px 19px;cursor:pointer;font-weight:bold;text-decoration:none}
+button:disabled{opacity:.6;cursor:not-allowed}
 section{max-width:950px;margin:auto;padding:28px 16px}
 h2{text-align:center;color:#153d70}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:14px}
@@ -32,6 +34,7 @@ textarea{min-height:90px}
 .request{border:1px solid #dce4ed;padding:14px;border-radius:9px;margin:12px 0;overflow-wrap:anywhere}
 .small{font-size:13px;color:#64748b}
 footer{background:#102b50;color:white;text-align:center;padding:24px}
+#requestMessage,#loginMessage,#dashboardMessage{font-weight:bold;overflow-wrap:anywhere}
 </style>
 </head>
 <body>
@@ -73,7 +76,7 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <form id="requestForm">
 <input id="name" placeholder="पूरा नाम / Full Name" required maxlength="100">
 <input id="phone" type="tel" placeholder="मोबाइल नंबर / Mobile Number" required maxlength="15">
-<input id="email" type="email" placeholder="Email (Optional)">
+<input id="email" type="email" placeholder="Email (Optional)" maxlength="150">
 <input id="district" placeholder="जिला / District" required maxlength="100">
 <select id="service" required>
 <option value="">सेवा चुनें / Select Service</option>
@@ -83,10 +86,10 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <option value="Government Schemes">Government Schemes</option>
 <option value="Other Digital Services">Other Digital Services</option>
 </select>
-<textarea id="description" placeholder="अपने काम का विवरण / Describe your work"></textarea>
+<textarea id="description" placeholder="अपने काम का विवरण / Describe your work" maxlength="2000"></textarea>
 <button id="submitBtn" type="submit">Request Submit करें</button>
 </form>
-<p id="requestMessage" role="status"></p>
+<p id="requestMessage" role="status" aria-live="polite"></p>
 </div>
 </section>
 
@@ -95,6 +98,7 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <div class="card">
 <p>PIYUSH DIGITAL WORKS राजस्थान में डिजिटल सेवाओं, e-Mitra सहायता और ऑनलाइन फॉर्म सपोर्ट के लिए समर्पित प्लेटफॉर्म है।</p>
 <p>हम ग्राहकों से सीधे जुड़कर उनकी सेवा रिक्वेस्ट संभालते हैं।</p>
+<p class="small">सेवाएँ पात्रता, उपलब्धता और लागू नियमों के अधीन हैं। हम किसी सरकारी आवेदन की स्वीकृति की गारंटी नहीं देते।</p>
 </div>
 </section>
 
@@ -103,17 +107,17 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <div class="panel" id="loginBox">
 <h3>Admin Login</h3>
 <form id="loginForm">
-<input id="adminEmail" type="email" placeholder="Admin Email" required>
-<input id="adminPassword" type="password" placeholder="Password" required>
-<button type="submit">Login</button>
+<input id="adminEmail" type="email" placeholder="Admin Email" required autocomplete="username">
+<input id="adminPassword" type="password" placeholder="Password" required autocomplete="current-password">
+<button id="loginBtn" type="submit">Login</button>
 </form>
-<p id="loginMessage" role="status"></p>
+<p id="loginMessage" role="status" aria-live="polite"></p>
 </div>
 
 <div class="panel hidden" id="dashboard">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
 <h3>Welcome Admin</h3>
-<button id="logoutBtn">Logout</button>
+<button id="logoutBtn" type="button">Logout</button>
 </div>
 <div class="stats">
 <div class="stat"><strong id="totalCount">0</strong>Total</div>
@@ -123,98 +127,136 @@ footer{background:#102b50;color:white;text-align:center;padding:24px}
 <div class="stat"><strong id="completedCount">0</strong>Completed</div>
 </div>
 <h3>Customer Requests</h3>
-<button id="refreshBtn">Refresh Requests</button>
+<button id="refreshBtn" type="button">Refresh Requests</button>
 <div id="requestList"></div>
-<p id="dashboardMessage" role="status"></p>
+<p id="dashboardMessage" role="status" aria-live="polite"></p>
 </div>
 </section>
 
 <footer>
 <p>© 2026 PIYUSH DIGITAL WORKS</p>
 <p>Digital Services Across Rajasthan</p>
+<p>Contact: +91 86968 79327 | baniyabaniya427@gmail.com</p>
 </footer>
 
 <script>
+"use strict";
+
+// SUPABASE CONNECTION
 const SUPABASE_URL = "https://edeuywsmkurjeqyqjmjc.supabase.co";
 const SUPABASE_KEY = "sb_publishable_ecz4h3-NiyfA0IKzLm_9bQ_2j7QkG2I";
+const ADMIN_EMAIL = "baniyabaniya427@gmail.com";
 
-const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 const $ = id => document.getElementById(id);
 
-function escapeHTML(value){
-  return String(value ?? "").replace(/[&<>"']/g,c=>({
-    "&":"&amp;","<":"&lt;",">":"&gt;",
-    '"':"&quot;","'":"&#39;"
+let loadingRequests = false;
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, c => ({
+    "&":"&amp;",
+    "<":"&lt;",
+    ">":"&gt;",
+    '"':"&quot;",
+    "'":"&#39;"
   }[c]));
 }
 
-// CUSTOMER REQUEST FORM
-$("requestForm").addEventListener("submit",async e=>{
-  e.preventDefault();
-  const btn=$("submitBtn");
-  const msg=$("requestMessage");
-  btn.disabled=true;
-  msg.textContent="Submitting...";
+function isAuthorizedAdmin(user) {
+  return !!user &&
+    (user.email || "").toLowerCase() === ADMIN_EMAIL.toLowerCase();
+}
 
-  const record={
-    full_name:$("name").value.trim(),
-    phone:$("phone").value.trim(),
-    email:$("email").value.trim() || null,
-    district:$("district").value.trim(),
-    service_type:$("service").value,
-    description:$("description").value.trim() || null
+// CUSTOMER REQUEST SUBMISSION
+$("requestForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const btn = $("submitBtn");
+  const msg = $("requestMessage");
+
+  if (btn.disabled) return;
+
+  const record = {
+    full_name: $("name").value.trim(),
+    phone: $("phone").value.trim(),
+    email: $("email").value.trim() || null,
+    district: $("district").value.trim(),
+    service_type: $("service").value,
+    description: $("description").value.trim() || null
   };
 
-  const {data,error}=await db
-    .from("service_requests")
-    .insert(record)
-    .select("id")
-    .single();
-
-  btn.disabled=false;
-
-  if(error){
-    msg.textContent="Request नहीं भेजी गई। कृपया दोबारा प्रयास करें।";
-    console.error(error);
+  if (!record.full_name || !record.phone ||
+      !record.district || !record.service_type) {
+    msg.textContent = "कृपया सभी जरूरी जानकारी भरें।";
     return;
   }
 
-  msg.textContent="आपकी Request सफलतापूर्वक भेजी गई! Request ID: "+data.id;
-  $("requestForm").reset();
+  btn.disabled = true;
+  msg.textContent = "आपकी Request भेजी जा रही है...";
+
+  try {
+    // INSERT ONLY: Customer को private request ID पढ़ने की जरूरत नहीं।
+    const { error } = await db
+      .from("service_requests")
+      .insert(record);
+
+    if (error) throw error;
+
+    $("requestForm").reset();
+    msg.textContent =
+      "आपकी Request सफलतापूर्वक भेज दी गई है। हम जल्द संपर्क करेंगे।";
+
+  } catch (error) {
+    console.error("Request submission error:", error);
+    msg.textContent =
+      "Request नहीं भेजी गई। कृपया कुछ देर बाद दोबारा प्रयास करें।";
+  } finally {
+    btn.disabled = false;
+  }
 });
 
 // ADMIN LOGIN
-$("loginForm").addEventListener("submit",async e=>{
+$("loginForm").addEventListener("submit", async e => {
   e.preventDefault();
-  $("loginMessage").textContent="Logging in...";
 
-  const {data,error}=await db.auth.signInWithPassword({
-    email:$("adminEmail").value.trim(),
-    password:$("adminPassword").value
-  });
+  const btn = $("loginBtn");
+  const msg = $("loginMessage");
 
-  if(error){
-    $("loginMessage").textContent="Login असफल। Email और Password जाँचें।";
-    console.error(error);
-    return;
+  btn.disabled = true;
+  msg.textContent = "Logging in...";
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({
+      email: $("adminEmail").value.trim(),
+      password: $("adminPassword").value
+    });
+
+    if (error) throw error;
+
+    if (!isAuthorizedAdmin(data.user)) {
+      await db.auth.signOut();
+      throw new Error("यह Admin Account अधिकृत नहीं है।");
+    }
+
+    msg.textContent = "";
+    await showDashboard();
+
+  } catch (error) {
+    console.error("Admin login error:", error);
+    msg.textContent =
+      error.message === "यह Admin Account अधिकृत नहीं है।"
+      ? error.message
+      : "Login असफल। Email और Password जाँचें।";
+  } finally {
+    btn.disabled = false;
   }
-
-  if(data.user.email.toLowerCase()!=="baniyabaniya427@gmail.com"){
-    await db.auth.signOut();
-    $("loginMessage").textContent="यह Admin Account अधिकृत नहीं है।";
-    return;
-  }
-
-  $("loginMessage").textContent="";
-  await showDashboard();
 });
 
-// DASHBOARD
-async function showDashboard(){
-  const {data:{user}}=await db.auth.getUser();
+// DASHBOARD VISIBILITY
+async function showDashboard() {
+  const { data, error } = await db.auth.getUser();
 
-  if(!user || user.email.toLowerCase()!=="baniyabaniya427@gmail.com"){
+  if (error || !isAuthorizedAdmin(data.user)) {
     $("dashboard").classList.add("hidden");
     $("loginBox").classList.remove("hidden");
     return;
@@ -222,88 +264,141 @@ async function showDashboard(){
 
   $("loginBox").classList.add("hidden");
   $("dashboard").classList.remove("hidden");
+
   await loadRequests();
 }
 
-async function loadRequests(){
-  $("dashboardMessage").textContent="Loading...";
+// LOAD CUSTOMER REQUESTS
+async function loadRequests() {
+  if (loadingRequests) return;
 
-  const {data,error}=await db
-    .from("service_requests")
-    .select("*")
-    .order("created_at",{ascending:false});
+  loadingRequests = true;
+  $("dashboardMessage").textContent = "Loading...";
+  $("refreshBtn").disabled = true;
 
-  if(error){
-    $("dashboardMessage").textContent="Requests लोड नहीं हुईं।";
-    console.error(error);
-    return;
-  }
+  try {
+    const { data: authData, error: authError } = await db.auth.getUser();
 
-  const rows=data||[];
-  $("totalCount").textContent=rows.length;
-  $("newCount").textContent=rows.filter(x=>x.status==="new").length;
-  $("pendingCount").textContent=rows.filter(x=>x.status==="pending").length;
-  $("processingCount").textContent=rows.filter(x=>x.status==="processing").length;
-  $("completedCount").textContent=rows.filter(x=>x.status==="completed").length;
+    if (authError || !isAuthorizedAdmin(authData.user)) {
+      throw new Error("Admin session नहीं मिली। कृपया दोबारा Login करें।");
+    }
 
-  $("requestList").innerHTML=rows.map(r=>`
-    <div class="request">
-      <strong>${escapeHTML(r.full_name)}</strong>
-      <p>Mobile: ${escapeHTML(r.phone)}</p>
-      <p>District: ${escapeHTML(r.district)}</p>
-      <p>Service: ${escapeHTML(r.service_type)}</p>
-      <p>Description: ${escapeHTML(r.description||"-")}</p>
-      <p class="small">Request ID: ${escapeHTML(r.id)}</p>
-      <p>Status: ${escapeHTML(r.status)}</p>
-      <select class="statusSelect" data-id="${escapeHTML(r.id)}">
-        <option value="new" ${r.status==="new"?"selected":""}>New</option>
-        <option value="pending" ${r.status==="pending"?"selected":""}>Pending</option>
-        <option value="processing" ${r.status==="processing"?"selected":""}>Processing</option>
-        <option value="completed" ${r.status==="completed"?"selected":""}>Completed</option>
-        <option value="rejected" ${r.status==="rejected"?"selected":""}>Rejected</option>
-      </select>
-      <button class="updateBtn" data-id="${escapeHTML(r.id)}">Update Status</button>
-    </div>
-  `).join("");
+    const { data, error } = await db
+      .from("service_requests")
+      .select("*")
+      .order("created_at", { ascending: false });
 
-  $("dashboardMessage").textContent=rows.length?"":"अभी कोई Request नहीं है।";
+    if (error) throw error;
 
-  document.querySelectorAll(".updateBtn").forEach(btn=>{
-    btn.addEventListener("click",async()=>{
-      const id=btn.dataset.id;
-      const select=document.querySelector(
-        `.statusSelect[data-id="${CSS.escape(id)}"]`
-      );
-      btn.disabled=true;
+    const rows = data || [];
 
-      const {error}=await db.from("service_requests")
-        .update({status:select.value})
-        .eq("id",id);
+    $("totalCount").textContent = rows.length;
+    $("newCount").textContent =
+      rows.filter(x => x.status === "new").length;
+    $("pendingCount").textContent =
+      rows.filter(x => x.status === "pending").length;
+    $("processingCount").textContent =
+      rows.filter(x => x.status === "processing").length;
+    $("completedCount").textContent =
+      rows.filter(x => x.status === "completed").length;
 
-      btn.disabled=false;
+    $("requestList").innerHTML = rows.map(r => `
+      <div class="request">
+        <strong>${escapeHTML(r.full_name)}</strong>
+        <p>Mobile: ${escapeHTML(r.phone)}</p>
+        <p>Email: ${escapeHTML(r.email || "-")}</p>
+        <p>District: ${escapeHTML(r.district)}</p>
+        <p>Service: ${escapeHTML(r.service_type)}</p>
+        <p>Description: ${escapeHTML(r.description || "-")}</p>
+        <p class="small">Request ID: ${escapeHTML(r.id)}</p>
+        <p>Status: ${escapeHTML(r.status || "new")}</p>
 
-      if(error){
-        alert("Status Update नहीं हुआ।");
-        console.error(error);
-      }else{
-        alert("Status Updated Successfully!");
-        await loadRequests();
-      }
+        <select class="statusSelect" data-id="${escapeHTML(r.id)}">
+          <option value="new" ${r.status === "new" ? "selected" : ""}>New</option>
+          <option value="pending" ${r.status === "pending" ? "selected" : ""}>Pending</option>
+          <option value="processing" ${r.status === "processing" ? "selected" : ""}>Processing</option>
+          <option value="completed" ${r.status === "completed" ? "selected" : ""}>Completed</option>
+          <option value="rejected" ${r.status === "rejected" ? "selected" : ""}>Rejected</option>
+        </select>
+
+        <button class="updateBtn" type="button"
+          data-id="${escapeHTML(r.id)}">Update Status</button>
+      </div>
+    `).join("");
+
+    $("dashboardMessage").textContent =
+      rows.length ? "" : "अभी कोई Request नहीं है।";
+
+    document.querySelectorAll(".updateBtn").forEach(btn => {
+      btn.addEventListener("click", updateRequestStatus);
     });
-  });
+
+  } catch (error) {
+    console.error("Dashboard error:", error);
+    $("dashboardMessage").textContent =
+      error.message || "Requests लोड नहीं हुईं।";
+  } finally {
+    loadingRequests = false;
+    $("refreshBtn").disabled = false;
+  }
 }
 
-$("refreshBtn").addEventListener("click",loadRequests);
+// UPDATE REQUEST STATUS
+async function updateRequestStatus(e) {
+  const btn = e.currentTarget;
+  const id = btn.dataset.id;
+  const select = document.querySelector(
+    `.statusSelect[data-id="${CSS.escape(id)}"]`
+  );
 
-$("logoutBtn").addEventListener("click",async()=>{
+  if (!select) return;
+
+  btn.disabled = true;
+
+  try {
+    const { data: authData, error: authError } = await db.auth.getUser();
+
+    if (authError || !isAuthorizedAdmin(authData.user)) {
+      throw new Error("Admin authorization नहीं मिली।");
+    }
+
+    const { error } = await db
+      .from("service_requests")
+      .update({ status: select.value })
+      .eq("id", id);
+
+    if (error) throw error;
+
+    $("dashboardMessage").textContent = "Status सफलतापूर्वक Update हुआ।";
+    await loadRequests();
+
+  } catch (error) {
+    console.error("Status update error:", error);
+    $("dashboardMessage").textContent =
+      error.message || "Status Update नहीं हुआ।";
+  } finally {
+    btn.disabled = false;
+  }
+}
+
+// REFRESH
+$("refreshBtn").addEventListener("click", loadRequests);
+
+// LOGOUT
+$("logoutBtn").addEventListener("click", async () => {
   await db.auth.signOut();
+
   $("dashboard").classList.add("hidden");
   $("loginBox").classList.remove("hidden");
-  $("adminPassword").value="";
+  $("adminPassword").value = "";
+  $("loginMessage").textContent = "आप Logout हो गए हैं।";
 });
 
-db.auth.getSession().then(async({data})=>{
-  if(data.session) await showDashboard();
+// RESTORE EXISTING ADMIN SESSION
+db.auth.getSession().then(async ({ data, error }) => {
+  if (!error && data.session) {
+    await showDashboard();
+  }
 });
 </script>
 </body>
