@@ -1,10 +1,58 @@
+
 <!DOCTYPE html>
 <html lang="hi">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="PIYUSH DIGITAL WORKS - घर बैठे ऑनलाइन काम, ई-मित्र सहायता, सरकारी योजनाएं और डिजिटल सेवाएं।">
-<title>PIYUSH DIGITAL WORKS | Digital Services</title>
+
+<title>PIYUSH DIGITAL WORKS | Rajasthan Online Services & e-Mitra Help</title>
+
+<meta name="description" content="PIYUSH DIGITAL WORKS provides e-Mitra assistance, online form support, document services, pension, scholarship and government scheme information across Rajasthan. Contact us on WhatsApp.">
+
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="author" content="PIYUSH DIGITAL WORKS">
+<meta name="theme-color" content="#07336b">
+
+<link rel="canonical" href="https://baniyabaniya427-dotcom.github.io/Piyush-digital-works/">
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="PIYUSH DIGITAL WORKS | Digital Services">
+<meta property="og:description" content="ई-मित्र सहायता, ऑनलाइन फॉर्म, दस्तावेज़ और सरकारी योजनाओं की जानकारी के लिए संपर्क करें।">
+<meta property="og:url" content="https://baniyabaniya427-dotcom.github.io/Piyush-digital-works/">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:site_name" content="PIYUSH DIGITAL WORKS">
+
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="PIYUSH DIGITAL WORKS">
+<meta name="twitter:description" content="Rajasthan Online Services, e-Mitra Help and Digital Solutions.">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Organization",
+  "name": "PIYUSH DIGITAL WORKS",
+  "url": "https://baniyabaniya427-dotcom.github.io/Piyush-digital-works/",
+  "description": "Online form assistance, e-Mitra support, document services and government scheme information.",
+  "email": "baniyabaniya427@gmail.com",
+  "telephone": "+91-8696879327",
+  "areaServed": {
+    "@type": "State",
+    "name": "Rajasthan"
+  },
+  "address": {
+    "@type": "PostalAddress",
+    "addressLocality": "Bikharnia Khurd",
+    "addressRegion": "Rajasthan",
+    "addressCountry": "IN"
+  },
+  "contactPoint": {
+    "@type": "ContactPoint",
+    "telephone": "+91-8696879327",
+    "contactType": "customer service",
+    "availableLanguage": ["Hindi", "English"]
+  }
+}
+</script>
 
 <style>
 :root {
@@ -261,7 +309,7 @@ footer p{font-size:13px;color:#bdcde1}
       <a href="#contact">संपर्क</a>
     </nav>
 
-    <a class="btn" href="https://wa.me/918696879327" target="_blank">WhatsApp</a>
+    <a class="btn" href="https://wa.me/918696879327" target="_blank" rel="noopener noreferrer">WhatsApp</a>
   </div>
 </header>
 
@@ -507,7 +555,7 @@ footer p{font-size:13px;color:#bdcde1}
         <div class="contact-item">✉️ <strong>Email:</strong> baniyabaniya427@gmail.com</div>
 
         <br>
-        <a class="btn" href="https://wa.me/918696879327" target="_blank">
+        <a class="btn" href="https://wa.me/918696879327" target="_blank" rel="noopener noreferrer">
           WhatsApp पर सीधे संपर्क करें
         </a>
       </div>
@@ -516,11 +564,12 @@ footer p{font-size:13px;color:#bdcde1}
         <h3>सेवा पूछताछ फॉर्म</h3>
 
         <form id="inquiryForm">
-          <input id="name" type="text" placeholder="आपका पूरा नाम" required>
+          <input id="name" type="text" placeholder="आपका पूरा नाम" autocomplete="name" required>
 
           <input id="mobile" type="tel"
                  placeholder="आपका मोबाइल नंबर"
                  maxlength="10"
+                 inputmode="numeric"
                  pattern="[0-9]{10}" required>
 
           <input id="district" type="text" placeholder="जिला / गांव">
@@ -583,63 +632,4 @@ footer p{font-size:13px;color:#bdcde1}
           <span class="social-icon" title="Instagram">◎</span>
           <span class="social-icon" title="WhatsApp">◉</span>
           <span class="social-icon" title="X">𝕏</span>
-        </div>
-      </div>
-
-    </div>
-
-    <div class="copyright">
-      © <span id="year"></span> PIYUSH DIGITAL WORKS. All Rights Reserved.
-    </div>
-  </div>
-</footer>
-
-<a class="float-wa" href="https://wa.me/918696879327" target="_blank">
-  WhatsApp करें
-</a>
-
-<script>
-function chooseService(serviceName){
-  document.getElementById("service").value = serviceName;
-}
-
-document.getElementById("inquiryForm").addEventListener("submit",function(e){
-  e.preventDefault();
-
-  const name = document.getElementById("name").value.trim();
-  const mobile = document.getElementById("mobile").value.trim();
-  const district = document.getElementById("district").value.trim();
-  const service = document.getElementById("service").value;
-  const message = document.getElementById("message").value.trim();
-
-  if(!/^[0-9]{10}$/.test(mobile)){
-    alert("कृपया 10 अंकों का सही मोबाइल नंबर भरें।");
-    return;
-  }
-
-  const text =
-`नमस्ते Prem जी,
-
-मुझे आपकी वेबसाइट PIYUSH DIGITAL WORKS से संपर्क करना है।
-
-नाम: ${name}
-मोबाइल: ${mobile}
-जिला / गांव: ${district || "नहीं बताया"}
-सेवा: ${service}
-विवरण: ${message || "कृपया मुझसे संपर्क करें।"}
-
-कृपया मुझे इस सेवा के बारे में जानकारी दें।`;
-
-  const whatsappURL =
-    "https://wa.me/918696879327?text=" + encodeURIComponent(text);
-
-  window.open(whatsappURL,"_blank");
-});
-
-document.getElementById("year").textContent =
-  new Date().getFullYear();
-</script>
-
-</body>
-          </html>
-          
+        </d
