@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://baniyabaniya427-dotcom.github.io/Piyush-digital-works/sitemap.xml
